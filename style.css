@@ -1,0 +1,951 @@
+/* ==========================================================================
+   1. FUENTES Y VARIABLES MAXIMALISTAS (PALETA VIVA PERO EQUILIBRADA)
+   - Bangers: Títulos de cómic/manga con impacto.
+   - Permanent Marker: Stickers, etiquetas y notas de héroe/villano.
+   - Plus Jakarta Sans: Párrafos claros y fáciles de leer.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap');
+
+:root {
+    /* Fondos y tinta */
+    --bg-papel: #f3efe8;             /* Papel crema tipo cómic */
+    --bg-tarjeta: #ffffff;           /* Blanco para tarjetas de héroes */
+    --tinta: #171b1e;                /* Negro carbón para bordes y sombras */
+
+    /* Colores vivos pero controlados (héroes) */
+    --verde-deku: #49a67f;           /* Verde héroe */
+    --verde-ofa: #9ce0c2;            /* Brillo One For All */
+    --naranja-bakugo: #e67845;       /* Naranja explosión */
+    --amarillo-chispa: #f2c94c;      /* Chispa / All Might */
+    --hielo-todoroki: #69add6;       /* Azul hielo */
+    --fuego-todoroki: #d95d50;       /* Rojo fuego */
+    --rosa-uraraka: #eb8db5;         /* Gravedad cero / sticker */
+    --morado-iida: #9d8df1;          /* Velocidad / UI collage */
+
+    /* Colores para villanos (oscuros pero desaturados / no neón agresivo) */
+    --bg-villano: #23202a;           /* Carbón violáceo suave para tarjetas de villanos */
+    --sombra-afo: #7c629c;           /* Morado sombra All For One */
+    --ceniza-shigaraki: #7e848d;     /* Gris ceniza desintegración */
+    --llama-dabi: #5e8eb8;           /* Azul fuego frío */
+    --sangre-toga: #b85c6b;          /* Rojo vino apagado */
+
+    /* Sombras sólidas estilo viñeta */
+    --sombra-base: 6px 6px 0px var(--tinta);
+    --sombra-fuerte: 11px 11px 0px var(--tinta);
+}
+
+/* ==========================================================================
+   2. RESET Y FONDO MULTICAPA (TRAMA MANGA + MANCHAS DE COLOR)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave al usar el menú */
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--tinta);
+    background-color: var(--bg-papel);
+    line-height: 1.65;
+    overflow-x: hidden; /* Evita barras horizontales al rotar o desarmar cajas */
+
+    /* Capas de fondo: halos suaves, trama de puntos (screentone) y diagonales */
+    background-image:
+        radial-gradient(circle at 10% 15%, rgba(73, 166, 127, 0.20) 0%, transparent 28%),
+        radial-gradient(circle at 90% 22%, rgba(230, 120, 69, 0.18) 0%, transparent 30%),
+        radial-gradient(circle at 15% 75%, rgba(105, 173, 214, 0.20) 0%, transparent 30%),
+        radial-gradient(circle at 85% 85%, rgba(124, 98, 156, 0.20) 0%, transparent 32%),
+        radial-gradient(rgba(23, 27, 30, 0.13) 1.5px, transparent 1.5px),
+        repeating-linear-gradient(
+            -35deg,
+            transparent,
+            transparent 52px,
+            rgba(157, 141, 241, 0.07) 52px,
+            rgba(157, 141, 241, 0.07) 54px
+        );
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px, auto;
+}
+
+/* ==========================================================================
+   3. ANIMACIONES: MOVIMIENTO CONSTANTE Y "DESARME" AL BAJAR CON EL SCROLL
+   ========================================================================== */
+
+/* Movimiento sutil para stickers y emblemas */
+@keyframes flotarSticker {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+/* Pulso energético para el botón principal */
+@keyframes pulsoOneForAll {
+    0%, 100% {
+        box-shadow:
+            0 0 0 0 rgba(73, 166, 127, 0.55),
+            0 0 18px rgba(156, 224, 194, 0.75),
+            var(--sombra-base);
+    }
+    50% {
+        box-shadow:
+            0 0 0 11px rgba(73, 166, 127, 0),
+            0 0 26px rgba(242, 201, 76, 0.8),
+            var(--sombra-base);
+    }
+}
+
+/* EFECTO DE DESARME HACIA LA DERECHA AL BAJAR */
+@keyframes desarmarDerecha {
+    entry 0% {
+        opacity: 0.2;
+        transform: translateY(45px) scale(0.93) rotate(-1.5deg);
+    }
+    entry 100%, exit 0% {
+        opacity: 1;
+        transform: translateY(0px) scale(1) rotate(var(--rotacion, 0deg));
+    }
+    exit 100% {
+        opacity: 0;
+        transform: translateY(-85px) translateX(42px) scale(0.82) rotate(8deg);
+    }
+}
+
+/* EFECTO DE DESARME HACIA LA IZQUIERDA AL BAJAR */
+@keyframes desarmarIzquierda {
+    entry 0% {
+        opacity: 0.2;
+        transform: translateY(45px) scale(0.93) rotate(1.5deg);
+    }
+    entry 100%, exit 0% {
+        opacity: 1;
+        transform: translateY(0px) scale(1) rotate(var(--rotacion, 0deg));
+    }
+    exit 100% {
+        opacity: 0;
+        transform: translateY(-85px) translateX(-42px) scale(0.82) rotate(-8deg);
+    }
+}
+
+/* Activamos la animación vinculada al scroll incluyendo la nueva sección de villanos */
+@supports (animation-timeline: view()) {
+    #inicio,
+    #historia h2,
+    .history-content:nth-of-type(odd),
+    #personajes h2,
+    .character-card:nth-child(odd),
+    #villanos h2,
+    .villain-card:nth-child(odd),
+    #curiosidades h2,
+    .curiosity-card:nth-child(odd),
+    footer {
+        animation-name: desarmarDerecha;
+        animation-timeline: view();
+        animation-range: entry 0% exit 95%;
+        animation-fill-mode: both;
+    }
+
+    .history-content:nth-of-type(even),
+    .character-card:nth-child(even),
+    .villain-card:nth-child(even),
+    .curiosity-card:nth-child(even) {
+        animation-name: desarmarIzquierda;
+        animation-timeline: view();
+        animation-range: entry 0% exit 95%;
+        animation-fill-mode: both;
+    }
+}
+
+/* ==========================================================================
+   4. ENCABEZADO (HEADER) Y MENÚ DE NAVEGACIÓN (NAV)
+   ========================================================================== */
+header {
+    --rotacion: -0.5deg;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 16px 28px;
+    position: sticky;
+    top: 12px;
+    z-index: 300;
+
+    background: linear-gradient(95deg, #ffffff 0%, #eaf8f1 50%, #fff3e6 100%);
+    border: 3.5px solid var(--tinta);
+    border-radius: 22px;
+    box-shadow: var(--sombra-base);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    transform: rotate(var(--rotacion));
+}
+
+header h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 2.45rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde-deku);
+    -webkit-text-stroke: 1.5px var(--tinta);
+    text-shadow:
+        3px 3px 0px var(--amarillo-chispa),
+        6px 6px 0px var(--naranja-bakugo);
+    transition: transform 0.25s ease;
+}
+
+header h1::after {
+    content: "★⚡ OFA";
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.72rem;
+    color: var(--tinta);
+    background-color: var(--verde-ofa);
+    border: 2px solid var(--tinta);
+    border-radius: 999px;
+    padding: 2px 9px;
+    margin-left: 10px;
+    vertical-align: middle;
+    box-shadow: 2px 2px 0px var(--tinta);
+    display: inline-block;
+    animation: flotarSticker 3.5s ease-in-out infinite;
+}
+
+header h1:hover {
+    transform: scale(1.03) rotate(-1deg);
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--tinta);
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border: 2.5px solid var(--tinta);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0px var(--tinta);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Colores para cada enlace del menú (5 enlaces) */
+nav a:nth-child(1) { background-color: var(--verde-ofa); }
+nav a:nth-child(2) { background-color: var(--amarillo-chispa); }
+nav a:nth-child(3) { background-color: var(--hielo-todoroki); }
+nav a:nth-child(4) { background-color: var(--sombra-afo); color: #ffffff; }
+nav a:nth-child(5) { background-color: var(--rosa-uraraka); }
+
+nav a:hover {
+    background-color: var(--morado-iida);
+    color: #ffffff;
+    transform: translate(-3px, -3px) rotate(-2deg);
+    box-shadow: 6px 6px 0px var(--tinta);
+}
+
+/* ==========================================================================
+   5. SECCIÓN 1: PRINCIPAL (#inicio) Y BOTÓN (.hero-button)
+   ========================================================================== */
+#inicio {
+    --rotacion: 0.4deg;
+    max-width: 1200px;
+    margin: 38px auto;
+    padding: 46px 40px;
+    position: relative;
+
+    background:
+        radial-gradient(circle at 90% 18%, rgba(242, 201, 76, 0.45), transparent 32%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.93) 0%, rgba(156, 224, 194, 0.82) 58%, rgba(157, 141, 241, 0.50) 100%),
+        url('imagen/bdd3e4ca835bae7876fa2c9a3ee636a9.jpg') right center / cover no-repeat;
+
+    border: 3.5px solid var(--tinta);
+    border-radius: 26px;
+    box-shadow: var(--sombra-fuerte);
+}
+
+#inicio::before {
+    content: "★ PLUS ULTRA // U.A. HIGH SCHOOL";
+    position: absolute;
+    top: -17px;
+    left: 24px;
+    background-color: var(--naranja-bakugo);
+    color: #ffffff;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.82rem;
+    padding: 5px 14px;
+    border: 2.5px solid var(--tinta);
+    border-radius: 10px;
+    box-shadow: 3px 3px 0px var(--tinta);
+    transform: rotate(-2deg);
+}
+
+#inicio::after {
+    content: "★";
+    position: absolute;
+    top: -20px;
+    right: 26px;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    font-size: 1.7rem;
+    background-color: var(--amarillo-chispa);
+    border: 3px solid var(--tinta);
+    border-radius: 50%;
+    box-shadow: 3px 3px 0px var(--tinta);
+    animation: flotarSticker 4s ease-in-out infinite;
+}
+
+#inicio h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 3.1rem;
+    letter-spacing: 1.5px;
+    color: var(--tinta);
+    text-shadow:
+        3px 3px 0px #ffffff,
+        6px 6px 0px var(--verde-ofa);
+    margin-bottom: 16px;
+}
+
+#inicio p {
+    background-color: rgba(255, 255, 255, 0.94);
+    padding: 20px 24px;
+    border: 3px solid var(--tinta);
+    border-radius: 18px;
+    max-width: 780px;
+    font-size: 1.03rem;
+    margin-bottom: 28px;
+    box-shadow: 5px 5px 0px var(--tinta);
+}
+
+.hero-button {
+    display: inline-block;
+    text-decoration: none;
+    font-family: 'Bangers', cursive;
+    font-size: 1.45rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--tinta);
+    background: linear-gradient(135deg, var(--verde-ofa) 0%, var(--verde-deku) 100%);
+    padding: 12px 30px;
+    border: 3.5px solid var(--tinta);
+    border-radius: 16px;
+    animation: pulsoOneForAll 2.2s infinite;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hero-button:hover {
+    background: linear-gradient(135deg, var(--amarillo-chispa) 0%, var(--naranja-bakugo) 100%);
+    transform: translate(-3px, -3px) scale(1.03);
+}
+
+/* ==========================================================================
+   6. SECCIÓN 2: HISTORIA (#historia) Y BLOQUES (.history-content)
+   ========================================================================== */
+#historia {
+    max-width: 1200px;
+    margin: 56px auto;
+    padding: 0 20px;
+}
+
+#historia > h2 {
+    --rotacion: -1.2deg;
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background-color: var(--hielo-todoroki);
+    color: var(--tinta);
+    display: inline-block;
+    padding: 8px 26px;
+    border: 3.5px solid var(--tinta);
+    border-radius: 14px;
+    box-shadow: var(--sombra-base);
+    margin-bottom: 28px;
+    transform: rotate(var(--rotacion));
+}
+
+.history-content {
+    --rotacion: 0deg;
+    background-color: var(--bg-tarjeta);
+    border: 3.5px solid var(--tinta);
+    border-radius: 22px;
+    padding: 26px 30px;
+    margin-bottom: 26px;
+    box-shadow: var(--sombra-base);
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.history-content:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--sombra-fuerte);
+}
+
+.history-content:nth-of-type(1) { border-left: 12px solid var(--verde-deku); }
+.history-content:nth-of-type(2) { border-left: 12px solid var(--amarillo-chispa); }
+.history-content:nth-of-type(3) { border-left: 12px solid var(--morado-iida); }
+
+.history-content h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--tinta);
+}
+
+.history-content p + p {
+    margin-top: 12px;
+}
+
+/* ==========================================================================
+   7. SECCIÓN 3: PERSONAJES (#personajes), GALERÍA Y TARJETAS (.character-card)
+   ========================================================================== */
+#personajes {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+#personajes > h2 {
+    --rotacion: -1.5deg;
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background-color: var(--amarillo-chispa);
+    color: var(--tinta);
+    display: inline-block;
+    padding: 8px 26px;
+    border: 3.5px solid var(--tinta);
+    border-radius: 14px;
+    box-shadow: var(--sombra-base);
+    margin-bottom: 24px;
+    transform: rotate(var(--rotacion));
+}
+
+.character-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 38px;
+    padding-top: 72px;
+    position: relative;
+}
+
+.character-container::before {
+    content: "★⚡ DEKU   •   💣💥 BAKUGO   •   🧊🔥 TODOROKI   •   PLUS ULTRA";
+    grid-column: 1 / -1;
+    justify-self: center;
+    position: absolute;
+    top: 0;
+    background-color: var(--bg-tarjeta);
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.86rem;
+    padding: 10px 20px;
+    border: 3px solid var(--tinta);
+    border-radius: 16px;
+    box-shadow: 5px 5px 0px var(--verde-ofa), 8px 8px 0px var(--tinta);
+    text-align: center;
+}
+
+.character-card {
+    --rotacion: 0deg;
+    background-color: var(--bg-tarjeta);
+    border: 3.5px solid var(--tinta);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--sombra-fuerte);
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.character-card:hover {
+    transform: translateY(-9px) rotate(-1deg);
+    box-shadow: 12px 12px 0px var(--verde-deku), 16px 16px 0px var(--tinta);
+}
+
+.character-card::before {
+    content: "★⚡ ONE FOR ALL";
+    position: absolute;
+    top: -15px;
+    left: 16px;
+    z-index: 4;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.76rem;
+    background: linear-gradient(90deg, var(--verde-ofa), var(--amarillo-chispa));
+    padding: 4px 12px;
+    border: 2.5px solid var(--tinta);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0px var(--tinta);
+    transform: rotate(-3deg);
+}
+
+.character-card::after {
+    content: "SMASH!!";
+    position: absolute;
+    bottom: -14px;
+    right: 16px;
+    z-index: 4;
+    font-family: 'Bangers', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background-color: var(--verde-deku);
+    padding: 2px 12px;
+    border: 2.5px solid var(--tinta);
+    border-radius: 8px;
+    box-shadow: 3px 3px 0px var(--tinta);
+    transform: rotate(3deg);
+}
+
+.character-card:nth-child(2)::before {
+    content: "💣💥 EXPLOSION";
+    background: linear-gradient(90deg, var(--amarillo-chispa), var(--naranja-bakugo));
+}
+.character-card:nth-child(2)::after {
+    content: "STUN GRENADE!!";
+    background-color: var(--naranja-bakugo);
+}
+
+.character-card:nth-child(3)::before {
+    content: "🧊🔥 ICE & FIRE";
+    background: linear-gradient(90deg, var(--hielo-todoroki), var(--fuego-todoroki));
+    color: #ffffff;
+}
+.character-card:nth-child(3)::after {
+    content: "HEAVEN PIERCING!!";
+    background-color: var(--hielo-todoroki);
+    color: var(--tinta);
+}
+
+.character-card:nth-child(4)::before {
+    content: "★💪 SYMBOL OF PEACE";
+    background-color: var(--amarillo-chispa);
+}
+.character-card:nth-child(4)::after {
+    content: "I AM HERE!!";
+    background-color: var(--fuego-todoroki);
+    color: #ffffff;
+}
+
+.character-card:nth-child(5)::before {
+    content: "🌸⭐ ZERO GRAVITY";
+    background-color: var(--rosa-uraraka);
+}
+.character-card:nth-child(5)::after {
+    content: "RELEASE!!";
+    background-color: var(--rosa-uraraka);
+    color: var(--tinta);
+}
+
+.character-card:nth-child(6)::before {
+    content: "⚡🏃 ENGINE";
+    background-color: var(--morado-iida);
+    color: #ffffff;
+}
+.character-card:nth-child(6)::after {
+    content: "RECIPRO BURST!!";
+    background-color: var(--morado-iida);
+    color: #ffffff;
+}
+
+.character-card img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    object-position: top;
+    border: 3px solid var(--tinta);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at center, rgba(242, 201, 76, 0.45) 0%, transparent 65%),
+        repeating-conic-gradient(
+            from 0deg,
+            var(--verde-ofa) 0deg 15deg,
+            #eef8f3 15deg 30deg
+        );
+    transition: transform 0.3s ease;
+}
+
+.character-card:hover img {
+    transform: scale(1.03);
+}
+
+.character-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.85rem;
+    letter-spacing: 1px;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.character-card h3::before {
+    content: "★";
+    color: var(--amarillo-chispa);
+    -webkit-text-stroke: 1.4px var(--tinta);
+    margin-right: 6px;
+}
+
+.character-card h3::after {
+    content: "1-A";
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background-color: var(--bg-papel);
+    padding: 2px 8px;
+    border: 2px solid var(--tinta);
+    border-radius: 7px;
+}
+
+.character-card p {
+    font-size: 0.95rem;
+    background-color: var(--bg-papel);
+    padding: 12px 14px;
+    border: 2.5px solid var(--tinta);
+    border-radius: 12px;
+}
+
+/* ==========================================================================
+   8. SECCIÓN 4: VILLANOS (#villanos) - LIGA DE VILLANOS Y ALL FOR ONE
+   Contraste dramático estilo viñeta nocturna de manga con colores apagados.
+   ========================================================================== */
+#villanos {
+    max-width: 1200px;
+    margin: 68px auto;
+    padding: 36px 24px;
+    background: linear-gradient(145deg, rgba(35, 32, 42, 0.08) 0%, rgba(124, 98, 156, 0.14) 100%);
+    border: 3px dashed var(--tinta);
+    border-radius: 28px;
+}
+
+#villanos > h2 {
+    --rotacion: 1.2deg;
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background-color: var(--sombra-afo);
+    color: #ffffff;
+    display: inline-block;
+    padding: 8px 26px;
+    border: 3.5px solid var(--tinta);
+    border-radius: 14px;
+    box-shadow: var(--sombra-base);
+    margin-bottom: 24px;
+    transform: rotate(var(--rotacion));
+}
+
+.villain-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 36px;
+    padding-top: 72px;
+    position: relative;
+}
+
+/* Emblemas de villanos en la barra superior */
+.villain-container::before {
+    content: "👑🌑 ALL FOR ONE   •   🖐️💀 SHIGARAKI   •   🔥🖤 DABI   •   🩸🔪 TOGA";
+    grid-column: 1 / -1;
+    justify-self: center;
+    position: absolute;
+    top: 0;
+    background-color: var(--bg-villano);
+    color: #f3efe8;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.84rem;
+    padding: 10px 20px;
+    border: 3px solid var(--tinta);
+    border-radius: 16px;
+    box-shadow: 5px 5px 0px var(--sombra-afo), 8px 8px 0px var(--tinta);
+    text-align: center;
+}
+
+/* Tarjeta oscura de villano */
+.villain-card {
+    --rotacion: 0deg;
+    background-color: var(--bg-villano);
+    color: #f3efe8;
+    border: 3.5px solid var(--tinta);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--sombra-fuerte);
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.villain-card:hover {
+    transform: translateY(-9px) rotate(1deg);
+    box-shadow: 12px 12px 0px var(--sombra-afo), 16px 16px 0px var(--tinta);
+}
+
+/* Stickers de cada villano según su posición */
+.villain-card::before {
+    content: "👑🌑 ALL FOR ONE";
+    position: absolute;
+    top: -15px;
+    left: 16px;
+    z-index: 4;
+    color: #ffffff;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.75rem;
+    background-color: var(--sombra-afo);
+    padding: 4px 12px;
+    border: 2.5px solid var(--tinta);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0px var(--tinta);
+    transform: rotate(-3deg);
+}
+
+.villain-card::after {
+    content: "OVERLORD!!";
+    position: absolute;
+    bottom: -14px;
+    right: 16px;
+    z-index: 4;
+    font-family: 'Bangers', cursive;
+    font-size: 1.08rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background-color: #4a3b5c;
+    padding: 2px 12px;
+    border: 2.5px solid var(--tinta);
+    border-radius: 8px;
+    box-shadow: 3px 3px 0px var(--tinta);
+    transform: rotate(3deg);
+}
+
+.villain-card:nth-child(2)::before {
+    content: "🖐️💀 DECAY";
+    background-color: var(--ceniza-shigaraki);
+    color: var(--tinta);
+}
+.villain-card:nth-child(2)::after {
+    content: "DISINTEGRATE!!";
+    background-color: #4f555e;
+}
+
+.villain-card:nth-child(3)::before {
+    content: "🔥🖤 BLUE FLAME";
+    background-color: var(--llama-dabi);
+    color: #ffffff;
+}
+.villain-card:nth-child(3)::after {
+    content: "CREMATION!!";
+    background-color: var(--llama-dabi);
+}
+
+.villain-card:nth-child(4)::before {
+    content: "🩸🔪 TRANSFORM";
+    background-color: var(--sangre-toga);
+    color: #ffffff;
+}
+.villain-card:nth-child(4)::after {
+    content: "LEAGUE!!";
+    background-color: var(--sangre-toga);
+}
+
+.villain-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: top;
+    border: 3px solid var(--tinta);
+    border-radius: 16px;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #2f2a38,
+            #2f2a38 10px,
+            #3c3549 10px,
+            #3c3549 20px
+        );
+    transition: transform 0.3s ease;
+}
+
+.villain-card:hover img {
+    transform: scale(1.03);
+}
+
+.villain-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.85rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.villain-card h3::before {
+    content: "✦";
+    color: var(--sombra-afo);
+    font-size: 1.3rem;
+    margin-right: 6px;
+}
+
+.villain-card h3::after {
+    content: "VILLAINS";
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #f3efe8;
+    background-color: #363042;
+    padding: 2px 8px;
+    border: 2px solid var(--tinta);
+    border-radius: 7px;
+}
+
+.villain-card p {
+    font-size: 0.95rem;
+    color: #e4dfe9;
+    background-color: #2d2936;
+    padding: 12px 14px;
+    border: 2.5px solid var(--tinta);
+    border-radius: 12px;
+}
+
+/* ==========================================================================
+   9. SECCIÓN 5: CURIOSIDADES (#curiosidades) Y TARJETAS (.curiosity-card)
+   ========================================================================== */
+#curiosidades {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+#curiosidades > h2 {
+    --rotacion: 1deg;
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background-color: var(--rosa-uraraka);
+    color: var(--tinta);
+    display: inline-block;
+    padding: 8px 26px;
+    border: 3.5px solid var(--tinta);
+    border-radius: 14px;
+    box-shadow: var(--sombra-base);
+    margin-bottom: 28px;
+    transform: rotate(var(--rotacion));
+}
+
+.curiosity-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px;
+}
+
+.curiosity-card {
+    --rotacion: 0deg;
+    background-color: var(--bg-tarjeta);
+    border: 3px solid var(--tinta);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--sombra-base);
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.curiosity-card:hover {
+    transform: translate(-3px, -4px) rotate(-1deg);
+    box-shadow: var(--sombra-fuerte);
+}
+
+.curiosity-card:nth-child(1) { background-color: #f4fbf7; }
+.curiosity-card:nth-child(2) { background-color: #fff9e6; }
+.curiosity-card:nth-child(3) { background-color: #eef7fc; }
+.curiosity-card:nth-child(4) { background-color: #fdf2f7; }
+
+.curiosity-card h3 {
+    font-family: 'Bangers', cursive;
+    font-size: 1.55rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--tinta);
+}
+
+.curiosity-card p {
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   10. PIE DE PÁGINA (FOOTER)
+   ========================================================================== */
+footer {
+    --rotacion: 0deg;
+    max-width: 1200px;
+    margin: 64px auto 36px auto;
+    padding: 34px 26px;
+    text-align: center;
+
+    background: linear-gradient(120deg, var(--verde-ofa) 0%, #ffffff 50%, var(--amarillo-chispa) 100%);
+    border: 3.5px solid var(--tinta);
+    border-radius: 24px;
+    box-shadow: var(--sombra-fuerte);
+}
+
+footer h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 2.3rem;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+footer p:nth-of-type(1) {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.2rem;
+    color: var(--fuego-todoroki);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE PARA CELULARES Y TABLETS
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        margin: 12px;
+        padding: 16px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    #inicio {
+        margin: 24px 12px;
+        padding: 32px 20px;
+    }
+
+    #inicio h2 {
+        font-size: 2.3rem;
+    }
+
+    .character-container,
+    .villain-container {
+        padding-top: 92px;
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        margin: 40px 12px 24px 12px;
+    }
+}

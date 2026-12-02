@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <!-- ==========================================
+         1. CONFIGURACIÓN DEL DOCUMENTO
+         ========================================== -->
+
+    <!-- Permite utilizar caracteres especiales,
+         acentos y símbolos del idioma español. -->
+    <meta charset="UTF-8">
+
+    <!-- Hace que el sitio web se adapte correctamente
+         a celulares, tabletas y computadoras. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Descripción del contenido de la página.
+         También ayuda a los buscadores a comprenderla. -->
+    <meta name="description" content="Descubre el universo de My Hero Academia, su historia, personajes y curiosidades.">
+
+    <!-- Título que aparece en la pestaña del navegador. -->
+    <title>My Hero Academia | Plus Ultra!</title>
+
+    <!-- Icono que aparece en la pestaña del navegador.
+         Puedes cambiar la imagen por cualquier otra. -->
+    <link rel="icon" href="imagen/bdd3e4ca835bae7876fa2c9a3ee636a9.jpg">
+
+    <!-- Conexión con la hoja de estilos CSS.
+         Aquí se encuentra todo el diseño visual del sitio. -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+    <!-- ==========================================
+         2. ENCABEZADO Y MENÚ DE NAVEGACIÓN
+         ========================================== -->
+
+    <!-- HEADER:
+         Contiene el nombre del sitio y el menú principal.
+         Se mantiene visible al principio de la página. -->
+
+    <header>
+
+        <!-- Nombre o logotipo del sitio web. -->
+        <h1>My Hero Academia</h1>
+
+        <!-- NAV:
+             Contiene los enlaces para desplazarse
+             entre las diferentes secciones de la página. -->
+
+        <nav aria-label="Menú principal">
+
+            <a href="#inicio">Principal</a>
+
+            <a href="#historia">Historia</a>
+
+            <a href="#personajes">Personajes</a>
+
+            <a href="#curiosidades">Curiosidades</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         3. CONTENIDO PRINCIPAL
+         ========================================== -->
+
+    <!-- MAIN:
+         Agrupa todo el contenido principal del sitio.
+         Dentro se encuentran las cuatro secciones. -->
+
+    <main>
+
+
+        <!-- ======================================
+             SECCIÓN 1: PRINCIPAL
+             ====================================== -->
+
+        <!-- Esta sección funciona como portada
+             o bienvenida del sitio web.
+
+             Incluye el nombre del anime, una frase
+             representativa y una breve presentación. -->
+
+        <section id="inicio">
+
+            <h2>¡Bienvenido al mundo de los héroes!</h2>
+
+            <p>
+                My Hero Academia es una historia llena de
+                acción, aventuras, amistad y superación.
+                Descubre un mundo donde las personas poseen
+                habilidades extraordinarias llamadas Dones
+                y donde los héroes luchan para proteger
+                a la sociedad.
+            </p>
+
+            <!-- Enlace que lleva directamente
+                 a la sección de historia. -->
+
+            <a href="#historia" class="hero-button">
+                Descubrir historia
+            </a>
+
+        </section>
+
+
+
+        <!-- ======================================
+             SECCIÓN 2: HISTORIA
+             ====================================== -->
+
+        <!-- Aquí se presenta la sinopsis general
+             y el contexto del universo del anime.
+
+             Se divide en un título, una descripción
+             y un apartado de información adicional. -->
+
+        <section id="historia">
+
+            <h2>La historia de My Hero Academia</h2>
+
+            <!-- Primer bloque: contexto del universo. -->
+
+            <article class="history-content">
+
+                <h3>Un mundo lleno de Dones</h3>
+
+                <p>
+                    La historia se desarrolla en un mundo donde
+                    aproximadamente el 80% de la población posee
+                    superpoderes conocidos como Dones o Quirks.
+
+                    Debido a esto, los héroes profesionales
+                    se han convertido en figuras importantes
+                    y reconocidas dentro de la sociedad.
+                </p>
+
+                <p>
+                    Sin embargo, no todas las personas nacen
+                    con habilidades especiales. Este es el caso
+                    de Izuku Midoriya, un joven que sueña con
+                    convertirse en un héroe a pesar de haber
+                    nacido sin un Don.
+                </p>
+
+            </article>
+
+
+            <!-- Segundo bloque: protagonista y comienzo
+                 de su aventura como futuro héroe. -->
+
+            <article class="history-content">
+
+                <h3>El sueño de Izuku Midoriya</h3>
+
+                <p>
+                    Izuku, conocido como Deku, admira profundamente
+                    a All Might, el héroe número uno y símbolo
+                    de la paz.
+
+                    Un encuentro inesperado con él cambiará
+                    su vida para siempre, ofreciéndole la
+                    oportunidad de heredar un poderoso Don
+                    llamado One For All.
+                </p>
+
+                <p>
+                    A partir de ese momento, Izuku comienza
+                    su formación en la Academia U.A., donde
+                    conoce nuevos amigos, aprende a controlar
+                    sus habilidades y enfrenta desafíos que
+                    pondrán a prueba su determinación.
+                </p>
+
+            </article>
+
+
+            <!-- Tercer bloque: información sobre
+                 la academia donde estudian los protagonistas. -->
+
+            <article class="history-content">
+
+                <h3>La Academia U.A.</h3>
+
+                <p>
+                    La Academia U.A. es una prestigiosa institución
+                    educativa dedicada a formar a las futuras
+                    generaciones de héroes profesionales.
+
+                    Sus estudiantes reciben entrenamiento,
+                    educación y preparación para enfrentarse
+                    a situaciones peligrosas y convertirse
+                    en héroes capaces de proteger a la sociedad.
+                </p>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- ======================================
+             SECCIÓN 3: PERSONAJES
+             GALERÍA DE IMÁGENES
+             ====================================== -->
+
+        <!-- Esta sección contiene una galería de los
+             personajes más importantes de la serie.
+
+             Cada personaje se encuentra dentro de un ARTICLE,
+             que funciona como una tarjeta independiente.
+
+             El contenedor character-container permite
+             organizar las tarjetas mediante CSS Grid. -->
+
+        <section id="personajes">
+
+            <h2>Personajes principales</h2>
+
+            <!-- CONTENEDOR DE LA GALERÍA -->
+
+            <div class="character-container">
+
+
+                <!-- PERSONAJE 1: IZUKU MIDORIYA -->
+
+                <article class="character-card">
+
+                    <!-- Imagen del personaje.
+                         Cambia la ruta si utilizas otra imagen. -->
+
+                    <img
+                        src="imagen/41ac8858cbbdb70d4171311a20c10e16.png"
+                        alt="Izuku Midoriya, conocido como Deku"
+                    >
+
+                    <h3>Izuku Midoriya</h3>
+
+                    <p>
+                        Es el protagonista de la historia.
+                        Un joven determinado que sueña con
+                        convertirse en el héroe número uno.
+                    </p>
+
+                </article>
+
+
+
+                <!-- PERSONAJE 2: KATSUKI BAKUGO -->
+
+                <article class="character-card">
+
+                    <img
+                        src="imagen/bakugo.jpg"
+                        alt="Katsuki Bakugo"
+                    >
+
+                    <h3>Katsuki Bakugo</h3>
+
+                    <p>
+                        Es un estudiante de la clase 1-A.
+                        Tiene una personalidad explosiva
+                        y un gran talento para el combate.
+                    </p>
+
+                </article>
+
+
+
+                <!-- PERSONAJE 3: SHOTO TODOROKI -->
+
+                <article class="character-card">
+
+                    <img
+                        src="imagen/todorki.jpg"
+                        alt="Shoto Todoroki"
+                    >
+
+                    <h3>Shoto Todoroki</h3>
+
+                    <p>
+                        Es un estudiante de la Academia U.A.
+                        Su Don le permite utilizar habilidades
+                        relacionadas con el hielo y el fuego.
+                    </p>
+
+                </article>
+
+
+
+                <!-- PERSONAJE 4: ALL MIGHT -->
+
+                <article class="character-card">
+
+                    <img
+                        src="imagen/All might.jpg"
+                        alt="All Might, símbolo de la paz"
+                    >
+
+                    <h3>All Might</h3>
+
+                    <p>
+                        Es conocido como el símbolo de la paz.
+                        Fue uno de los héroes más importantes
+                        y es el mentor de Izuku Midoriya.
+                    </p>
+
+                </article>
+
+
+
+                <!-- PERSONAJE 5: OCHACO URARAKA -->
+
+                <article class="character-card">
+
+                    <img
+                        src="imagen/uraraka.jpg"
+                        alt="Ochaco Uraraka"
+                    >
+
+                    <h3>Ochaco Uraraka</h3>
+
+                    <p>
+                        Es una estudiante de la clase 1-A.
+                        Es amable, optimista y posee un Don
+                        que le permite controlar la gravedad.
+                    </p>
+
+                </article>
+
+
+
+                <!-- PERSONAJE 6: TENYA IIDA -->
+
+                <article class="character-card">
+
+                    <img
+                        src="imagen/4d83469ebca01089445aabd4d8a533a9.jpg"
+                        alt="Tenya Iida"
+                    >
+
+                    <h3>Tenya Iida</h3>
+
+                    <p>
+                        Es el representante de la clase 1-A.
+                        Se caracteriza por su disciplina,
+                        responsabilidad y velocidad.
+                    </p>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             SECCIÓN 4: CURIOSIDADES
+             ====================================== -->
+
+        <!-- Este apartado contiene datos interesantes
+             relacionados con la serie, sus personajes
+             y su universo.
+
+             Cada curiosidad se organiza en una tarjeta
+             independiente para facilitar su diseño. -->
+
+        <section id="curiosidades">
+
+            <h2>Curiosidades del anime</h2>
+
+
+            <!-- CONTENEDOR DE CURIOSIDADES -->
+
+            <div class="curiosity-container">
+
+
+                <!-- CURIOSIDAD 1 -->
+
+                <article class="curiosity-card">
+
+                    <h3>01. El significado de Deku</h3>
+
+                    <p>
+                        El apodo Deku inicialmente se utiliza
+                        de forma despectiva hacia Izuku.
+                        Sin embargo, él termina convirtiéndolo
+                        en una expresión de determinación.
+                    </p>
+
+                </article>
+
+
+                <!-- CURIOSIDAD 2 -->
+
+                <article class="curiosity-card">
+
+                    <h3>02. One For All</h3>
+
+                    <p>
+                        One For All es un Don que puede
+                        transmitirse de una persona a otra
+                        y que acumula poder a través
+                        de sus diferentes portadores.
+                    </p>
+
+                </article>
+
+
+                <!-- CURIOSIDAD 3 -->
+
+                <article class="curiosity-card">
+
+                    <h3>03. La Academia U.A.</h3>
+
+                    <p>
+                        U.A. es una de las instituciones
+                        más prestigiosas para la formación
+                        de héroes profesionales.
+                    </p>
+
+                </article>
+
+
+                <!-- CURIOSIDAD 4 -->
+
+                <article class="curiosity-card">
+
+                    <h3>04. Los nombres de héroe</h3>
+
+                    <p>
+                        Los estudiantes pueden elegir
+                        nombres de héroe que representan
+                        su identidad y personalidad
+                        dentro del mundo profesional.
+                    </p>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <section id="villanos">
+
+            <h2>Liga de Villanos y All For One</h2>
+
+            <div class="villain-container">
+
+
+                <!-- VILLANO 1: ALL FOR ONE -->
+
+                <article class="villain-card">
+
+                    <img
+                        src="imagen/All for one.jpg"
+                        alt="All For One, señor demoníaco del submundo"
+                    >
+
+                    <h3>All For One</h3>
+
+                    <p>
+                        Un antiguo y temible villano capaz de
+                        robar y acumular múltiples Dones. Es el
+                        origen del One For All y el gran
+                        antagonista detrás de la sombra.
+                    </p>
+
+                </article>
+
+
+                <!-- VILLANO 2: TOMURA SHIGARAKI -->
+
+                <article class="villain-card">
+
+                    <img
+                        src="imagen/shigaraki.jpg"
+                        alt="Tomura Shigaraki, líder de la Liga de Villanos"
+                    >
+
+                    <h3>Tomura Shigaraki</h3>
+
+                    <p>
+                        Líder de la Liga de Villanos y sucesor
+                        de All For One. Su Don de desintegración
+                        destruye todo lo que toca con sus cinco
+                        dedos.
+                    </p>
+
+                </article>
+
+
+                <!-- VILLANO 3: DABI -->
+
+                <article class="villain-card">
+
+                    <img
+                        src="imagen/dabi.jpg"
+                        alt="Dabi, integrante de la Liga de Villanos"
+                    >
+
+                    <h3>Dabi</h3>
+
+                    <p>
+                        Miembro enigmático y calculador de la
+                        Liga de Villanos que domina llamas
+                        azules de altísima temperatura.
+                    </p>
+
+                </article>
+
+
+                <!-- VILLANO 4: HIMIKO TOGA -->
+
+                <article class="villain-card">
+
+                    <img
+                        src="imagen/toga.jpg"
+                        alt="Himiko Toga, integrante de la Liga de Villanos"
+                    >
+
+                    <h3>Himiko Toga</h3>
+
+                    <p>
+                        Integrante impredecible de la Liga de
+                        Villanos cuyo Don le permite transformarse
+                        en otras personas al consumir su sangre.
+                    </p>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+
+    <!-- ==========================================
+         5. PIE DE PÁGINA
+         ========================================== -->
+
+    <!-- FOOTER:
+         Es la parte final del sitio web.
+
+         Aquí se puede colocar información del creador,
+         el nombre del proyecto y un mensaje de cierre. -->
+
+    <footer>
+
+        <h2>MY HERO ACADEMIA</h2>
+
+        <p>
+            PLUS ULTRA!
+        </p>
+
+        <p>
+            Sitio web creado con fines educativos.
+        </p>
+
+        <p>
+            © 2026 - Proyecto de My Hero Academia.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
